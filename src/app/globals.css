@@ -8,11 +8,11 @@
   --primary-dark: #095443;
   --text: #f1f5f9;
   --muted: #94a3b8;
-  --background: #0f172a;
-  --soft-bg: #1e293b;
+  --background: #0b1116;
+  --soft-bg: #121a22;
   --border: #334155;
   --accent: #f59e0b;
-  --surface: #1e293b;
+  --surface: #121a22;
   --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
   --site-content-max: 1500px;
   --site-gutter: 64px;
@@ -23,14 +23,24 @@
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
   color-scheme: dark;
+  background-color: #0b1116;
 }
 
 body {
+  width: 100%;
+  max-width: 100%;
   margin: 0;
-  background-color: #0f172a;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #0b1116;
   color: #f1f5f9;
   font-family: "DM Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -2972,8 +2982,11 @@ textarea::placeholder {
 }
 
 main.min-h-screen {
-  padding-right: calc(var(--site-gutter) / 2);
-  padding-left: calc(var(--site-gutter) / 2);
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding-right: 0;
+  padding-left: 0;
 }
 
 main.min-h-screen > .mx-auto[class*="max-w-"][class*="px-"] {
@@ -2982,6 +2995,9 @@ main.min-h-screen > .mx-auto[class*="max-w-"][class*="px-"] {
 }
 
 .operator-dashboard-shell > main {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
   padding-right: calc(var(--site-gutter) / 2);
   padding-left: calc(var(--site-gutter) / 2);
 }
@@ -3240,8 +3256,13 @@ main.min-h-screen > div > section.rounded-3xl.border.bg-white {
 }
 html,
 body {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #0b1116 !important;
 }
 
 body {
@@ -3251,12 +3272,19 @@ body {
 /* Keep the shared shell in control of viewport height so page roots cannot
    force a second 100vh and push the footer or shift dashboard content. */
 .site-content {
+  width: 100%;
+  max-width: 100%;
   min-height: 0;
+  margin: 0;
+  padding: 0;
+  background-color: #0b1116 !important;
 }
 
 .site-content > * {
   flex: 1 1 auto;
   min-height: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .operator-dashboard-shell .min-h-screen,
@@ -3472,18 +3500,23 @@ article button,
   color: #fbbf24 !important;
 }
 
-/* === Global Dark Slate Theme Enforcements (bg-slate-900 text-slate-100) === */
+/* === Global Dark Luxury Theme Enforcements (bg-[#0b1116] text-slate-100) === */
 html,
 body,
 .site-content,
 main {
-  background-color: #0f172a;
+  background-color: #0b1116 !important;
   color: #f1f5f9;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* Operator Portal header & main container overrides */
 .operator-header {
-  background: #0f172a !important;
+  background: #0b1116 !important;
   border-bottom: 1px solid #1e293b !important;
   color: #f1f5f9 !important;
 }
@@ -3517,13 +3550,13 @@ main {
 }
 
 .operator-main {
-  background: #0f172a !important;
+  background: #0b1116 !important;
   color: #f1f5f9 !important;
 }
 
 /* Profile page global dark overrides */
 .profile-page {
-  background: #0f172a !important;
+  background: #0b1116 !important;
   color: #f1f5f9 !important;
 }
 
@@ -3536,7 +3569,7 @@ main {
 
 /* Tours page global dark overrides */
 .tours-page {
-  background: #0f172a !important;
+  background: #0b1116 !important;
   color: #f1f5f9 !important;
 }
 
@@ -3566,7 +3599,7 @@ main {
 
 .filter-field select,
 .filter-field input {
-  background-color: #0f172a !important;
+  background-color: #0b1116 !important;
   border-color: #334155 !important;
   color: #f8fafc !important;
 }

@@ -346,6 +346,9 @@ export default function FeaturedTours({
 
       <style jsx>{`
         .featured {
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
           background: #0e151c;
           border-top: 1px solid rgba(255, 255, 255, 0.06);
           border-bottom: 1px solid rgba(255, 255, 255, 0.06);

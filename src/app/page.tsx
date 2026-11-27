@@ -31,7 +31,7 @@ export default function HomePage() {
   const isSearching = Boolean(destination || activity);
 
   return (
-    <main className="min-h-screen bg-[#0b1116] text-slate-100">
+    <main className="min-h-screen w-full max-w-full m-0 p-0 overflow-x-hidden bg-[#0b1116] text-slate-100">
       <HeroSection
         onSearch={handleSearch}
         onClear={clearSearch}

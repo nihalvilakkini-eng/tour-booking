@@ -16,7 +16,6 @@ export default function SearchBar({
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     onSearch(destination.trim(), activity.trim());
   }
 
@@ -27,160 +26,66 @@ export default function SearchBar({
   }
 
   return (
-    <form className="search-box" onSubmit={handleSearch}>
-      <label className="search-field">
-        <span>📍 DESTINATION</span>
-        <input
-          value={destination}
-          onChange={(event) => setDestination(event.target.value)}
-          placeholder="Where do you want to go?"
-        />
-      </label>
+    <form
+      onSubmit={handleSearch}
+      className="w-full max-w-[690px] rounded-2xl border border-amber-500/40 bg-[#070d13]/75 backdrop-blur-md shadow-2xl p-2 sm:p-2.5 sm:pl-7 transition-all duration-300 hover:border-amber-500/60"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-2">
+        {/* Destination Field */}
+        <div className="flex-1 min-w-0 px-2 sm:px-0">
+          <div className="flex items-center gap-1.5 text-amber-400 font-extrabold text-[10.5px] tracking-[0.14em] uppercase select-none">
+            <span className="text-red-500 text-xs leading-none">📍</span>
+            <span>DESTINATION</span>
+          </div>
+          <input
+            type="text"
+            value={destination}
+            onChange={(e) => setDestination(e.target.value)}
+            placeholder="Where do you want to go?"
+            className="w-full bg-transparent text-white placeholder:text-slate-400 text-sm font-medium outline-none border-none p-0 mt-1 truncate"
+          />
+        </div>
 
-      <label className="search-field">
-        <span>✦ EXPERIENCE</span>
-        <input
-          value={activity}
-          onChange={(event) => setActivity(event.target.value)}
-          placeholder="Hiking, beach, culture..."
-        />
-      </label>
+        {/* Divider */}
+        <div className="hidden sm:block w-px h-9 bg-white/15 mx-3 sm:mx-4 shrink-0" />
+        <div className="sm:hidden w-full h-px bg-white/10" />
 
-      <div className="search-actions">
-        <button className="search-button" type="submit">
-          Search Tours
-        </button>
+        {/* Experience Field */}
+        <div className="flex-1 min-w-0 px-2 sm:px-0">
+          <div className="flex items-center gap-1.5 text-amber-400 font-extrabold text-[10.5px] tracking-[0.14em] uppercase select-none">
+            <span className="text-amber-400 text-xs leading-none">✦</span>
+            <span>EXPERIENCE</span>
+          </div>
+          <input
+            type="text"
+            value={activity}
+            onChange={(e) => setActivity(e.target.value)}
+            placeholder="Hiking, beach, culture..."
+            className="w-full bg-transparent text-white placeholder:text-slate-400 text-sm font-medium outline-none border-none p-0 mt-1 truncate"
+          />
+        </div>
 
-        {(destination || activity) && (
+        {/* Action Buttons */}
+        <div className="flex items-center gap-2 shrink-0">
+          {(destination || activity) && (
+            <button
+              type="button"
+              onClick={handleClear}
+              className="text-slate-400 hover:text-white text-xs px-2 py-1 transition-colors cursor-pointer"
+              title="Clear search"
+            >
+              Clear
+            </button>
+          )}
+
           <button
-            className="clear-button"
-            type="button"
-            onClick={handleClear}
+            type="submit"
+            className="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-md shadow-amber-500/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap cursor-pointer"
           >
-            Clear
+            Search Tours
           </button>
-        )}
+        </div>
       </div>
-
-      <style jsx>{`
-        .search-box {
-          display: grid;
-          grid-template-columns: 1fr 1fr auto;
-          align-items: center;
-          gap: 10px;
-          width: 100%;
-          max-width: 780px;
-          margin-top: 28px;
-          padding: 8px 10px 8px 14px;
-          border: 1px solid rgba(245, 158, 11, 0.28);
-          border-radius: 16px;
-          background: rgba(18, 26, 34, 0.88);
-          backdrop-filter: blur(16px);
-          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-          color: #f8fafc;
-        }
-
-        .search-field {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          min-width: 0;
-          padding: 6px 12px;
-          border-right: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .search-field span {
-          color: #fbbf24;
-          font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
-        }
-
-        .search-field input {
-          width: 100%;
-          min-width: 0;
-          padding: 0;
-          border: 0;
-          outline: none;
-          background: transparent;
-          color: #ffffff;
-          font-size: 13.5px;
-          font-weight: 500;
-        }
-
-        .search-field input::placeholder {
-          color: #64748b;
-        }
-
-        .search-field:focus-within span {
-          color: #f59e0b;
-        }
-
-        .search-actions {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-
-        .search-button {
-          height: 44px;
-          padding: 0 22px;
-          border: 0;
-          border-radius: 11px;
-          background: #f59e0b;
-          color: #090d11;
-          font-size: 13.5px;
-          font-weight: 800;
-          cursor: pointer;
-          box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
-          transition: background 0.18s ease, transform 0.18s ease;
-        }
-
-        .search-button:hover {
-          background: #fbbf24;
-          transform: translateY(-1px);
-        }
-
-        .clear-button {
-          padding: 0 10px;
-          border: 0;
-          background: transparent;
-          color: #94a3b8;
-          font-size: 13px;
-          cursor: pointer;
-          font-weight: 600;
-          transition: color 0.15s ease;
-        }
-
-        .clear-button:hover {
-          color: #fbbf24;
-        }
-
-        @media (max-width: 640px) {
-          .search-box {
-            grid-template-columns: 1fr;
-            gap: 6px;
-            margin-top: 24px;
-            padding: 12px;
-            border-radius: 14px;
-          }
-
-          .search-field {
-            padding: 10px 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            border-right: 0;
-          }
-
-          .search-actions {
-            flex-wrap: wrap;
-            padding-top: 4px;
-          }
-
-          .search-button {
-            flex: 1;
-          }
-        }
-      `}</style>
     </form>
   );
 }

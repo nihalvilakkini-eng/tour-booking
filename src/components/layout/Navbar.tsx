@@ -39,6 +39,20 @@ export default function Navbar() {
 
   const pathname = usePathname();
   const router = useRouter();
+  const isHomePage = pathname === "/";
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!isHomePage) return;
+
+    function onScroll() {
+      setIsScrolled(window.scrollY > 40);
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHomePage]);
 
   useEffect(() => {
     let mounted = true;
@@ -301,18 +315,18 @@ export default function Navbar() {
   }
 
   return (
-    <header className="navbar">
-      <div className="nav-inner container">
+    <header className={`navbar ${isHomePage && !isScrolled ? "navbar-home-transparent" : "navbar-sticky-solid"}`}>
+      <div className="nav-inner">
         <Link
           href="/"
           className="flex items-center gap-2.5"
           onClick={() => setMenuOpen(false)}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
-            <Compass size={24} />
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-amber-400/60 bg-amber-500/10 text-amber-400">
+            <Compass size={21} className="text-amber-400" />
           </div>
 
-          <span className="text-2xl font-bold tracking-widest text-white">
+          <span className="text-2xl font-extrabold tracking-widest text-white">
             WAYORA
           </span>
         </Link>
@@ -336,11 +350,13 @@ export default function Navbar() {
               title={item.icon ? item.label : undefined}
               onClick={() => setMenuOpen(false)}
               className={`nav-item ${
-                item.label === "Register" ? "nav-register" : ""
+                item.label === "Register" && !isHomePage ? "nav-register" : ""
               } ${item.icon ? "nav-icon-only" : ""} ${
-                pathname === item.href && item.label !== "Register"
-                  ? "nav-active"
-                  : ""
+                isHomePage && item.href === "/"
+                  ? "nav-active-home"
+                  : pathname === item.href && item.label !== "Register"
+                    ? "nav-active"
+                    : ""
               }`}
             >
               {item.icon ? (
@@ -371,13 +387,38 @@ export default function Navbar() {
 
       <style jsx>{`
         .navbar {
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
+          padding: 0;
+        }
+
+        .navbar-home-transparent {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          width: 100%;
+          z-index: 50;
+          background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.28) 60%, transparent 100%);
+          border-bottom: 1px solid transparent;
+          box-shadow: none;
+          backdrop-filter: none;
+          transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .navbar-sticky-solid {
           position: sticky;
           top: 0;
+          left: 0;
+          right: 0;
+          width: 100%;
           z-index: 50;
-          background: rgba(11, 17, 22, 0.88);
+          background: rgba(11, 17, 22, 0.94);
           border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
           backdrop-filter: blur(18px);
+          transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         .nav-inner {
@@ -386,15 +427,19 @@ export default function Navbar() {
           align-items: center;
           justify-content: space-between;
           gap: 24px;
+          width: 100%;
+          max-width: 1440px;
+          margin-inline: auto;
+          padding-inline: clamp(24px, 5vw, 80px);
         }
 
         .nav-links {
           display: flex;
           align-items: center;
-          gap: 23px;
-          font-size: 13px;
+          gap: 28px;
+          font-size: 14px;
           font-weight: 600;
-          color: #cbd5e1;
+          color: #e2e8f0;
         }
 
         .nav-item {
@@ -409,6 +454,13 @@ export default function Navbar() {
         .nav-item:hover,
         .nav-active {
           color: #fbbf24;
+        }
+
+        .nav-active-home {
+          color: #ffffff !important;
+          border-bottom: 2px solid #f59e0b;
+          padding-bottom: 2px;
+          font-weight: 700;
         }
 
         .nav-icon-only {

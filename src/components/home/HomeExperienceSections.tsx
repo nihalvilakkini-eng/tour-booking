@@ -153,6 +153,9 @@ export default function HomeExperienceSections() {
 
       <style jsx>{`
         .why-wayora {
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
           background: #0b1116;
         }
 
@@ -231,6 +234,9 @@ export default function HomeExperienceSections() {
         }
 
         .traveler-stories {
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
           background: #0e151c;
           border-top: 1px solid rgba(255, 255, 255, 0.06);
         }

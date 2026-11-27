@@ -29,6 +29,9 @@ export default function Footer() {
 
       <style jsx>{`
         .footer {
+          width: 100%;
+          max-width: 100%;
+          margin: 0;
           background: #080d11;
           color: #f8fafc;
           padding: 50px 0 34px;

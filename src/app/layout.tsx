@@ -14,8 +14,8 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className="dark">
-      <body className="min-h-screen flex flex-col bg-slate-900 text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+    <html lang="en" data-scroll-behavior="smooth" className="dark m-0 p-0 w-full overflow-x-hidden">
+      <body className="min-h-screen w-full max-w-full m-0 p-0 overflow-x-hidden flex flex-col bg-[#0b1116] text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
